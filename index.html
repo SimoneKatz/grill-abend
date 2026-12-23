@@ -48,8 +48,10 @@ document.addEventListener('visibilitychange',()=>document.hidden?halt():los());a
 const merk={get:()=>{try{return JSON.parse(sessionStorage.grill||'null')}catch(e){return null}},set:x=>{try{x?sessionStorage.grill=JSON.stringify(x):sessionStorage.removeItem('grill')}catch(e){}}};
 history.scrollRestoration='manual';if(self!==top)document.querySelectorAll('main a').forEach(a=>a.target='_blank'); // nur in der Vorschau
 else document.querySelectorAll('main a').forEach(a=>a.addEventListener('click',()=>merk.set({y:scrollY,t:m.ended?0:m.currentTime})));
-addEventListener('pageshow',e=>{const g=merk.get();merk.set(null);if(e.persisted){if(g)scrollTo(0,g.y);los();return}if(!g)return;
- t0=1;phase=2;B.add('an','feuer','foto','offen');scrollTo(0,g.y);m.currentTime=g.t;if(g.t)m.play().catch(()=>{});knopf()});
+addEventListener('pageshow',e=>{if(!e.persisted)return;const g=merk.get();merk.set(null);if(g)scrollTo(0,g.y);los()});
+{const g=merk.get();merk.set(null);if(g){ // Seite neu geladen: sofort herstellen, nicht erst wenn alles geladen ist
+ t0=1;phase=2;B.add('an','feuer','foto','offen');scrollTo(0,g.y);const ton=()=>{m.currentTime=g.t;if(g.t)m.play().catch(()=>{})};
+ m.readyState?ton():m.addEventListener('loadedmetadata',ton,{once:true});knopf()}}
 $('#hin').onclick=()=>$('main').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 // Funken
 const c=$('#f'),x=c.getContext('2d');let P=[],stoss=0,W,H;const gr=()=>{const d=Math.min(2,devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)};gr();addEventListener('resize',gr);
